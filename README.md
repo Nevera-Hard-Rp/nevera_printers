@@ -1,7 +1,7 @@
 # 🖨️ Nevera Printers — v1.2.0
 
 > **Real printers. Real documents. Real roleplay.**
-> Place printers in the world, load paper and toner, print business cards, A5/A4 documents — and now **44 official ID cards, licenses, badges and passes** with the player's photo, a unique serial number and an expiry date.
+> Place printers in the world, load paper and toner, print business cards, A5/A4 documents — and now **55 official ID cards, licenses, badges and job passes** with the player's photo, a unique serial number and an expiry date.
 
 **ESX · QBCore · Qbox** — auto-detected · **0.01 ms** resmon · **5 languages**
 
@@ -11,7 +11,8 @@
 
 | | |
 |---|---|
-| 🪪 **44 ready-made cards** | ID card, driver license, police badge, press card, insurance, tier passes and many more |
+| 🪪 **55 ready-made cards** | ID card, driver license, police badge, press card, insurance, 15 job access passes and many more |
+| 👔 **Job access passes** | LSPD, BCSO, SWAT, Traffic Police, Maritime Police, EMS, Court, Taxi, Mechanic… — link each pass to **any job** on your server |
 | 🏷️ **Your server name on every card** | Empty name box on every card. Set your name once in `config.lua` |
 | 🎨 **Choose the look of your server name** | Colour, font, size, bold, uppercase, glow / outline |
 | 📸 **Player photo on the card** | Real in-game headshot, not a link |
@@ -24,7 +25,7 @@
 
 ## 🪪 Card system (NEW in 1.2.0)
 
-### 44 cards included — 420×236 PNG, English, no server branding
+### 55 cards included — 420×236 PNG, English, no server branding
 
 | Category | Cards | Count |
 |---|---|---|
@@ -33,10 +34,18 @@
 | 💼 **Business** | Business permit, craft permit, business card, printer card, blank card | **5** |
 | 🚗 **Insurance & vehicle** | Car insurance, car registration, health insurance, home insurance | **4** |
 | 🔐 **Access** | Police access pass, hospital access pass, prison access pass, security pass level 1–3 | **6** |
-| ⭐ **Tier pass** | Rookie, basic, standard, advanced, expert | **5** |
-| | **Total** | **44** |
+| 👔 **Job access passes** | LSPD, BCSO, SWAT, Traffic Police, Judicial Police, Maritime Police, EMS, Court, Vehicle Inspection, Real Estate, Taxi, Mechanic, Driving Teacher, Vanilla Unicorn, Vineyard | **15** |
+| | **Total** | **55** |
 
 ✅ Add your own cards: drop a PNG into `html/img/cards/`, add one line to `config.lua`. Cards without an image are hidden automatically.
+
+### 👔 Job passes — works with YOUR jobs
+Every card has an `issuerJob` in `config.lua`. Put the job name from your framework and that job's boss can issue it. Don't have a "SWAT" or "Maritime Police" job? Point the pass to any job you have:
+
+```lua
+access_maritime_police = { category = 'job', issuerJob = 'maritime', price = 0 },  -- your job name
+access_swat            = { category = 'job', issuerJob = 'swat',     price = 0 },
+```
 
 ### 🏷️ Your server name — your style
 Every card has an **empty server-name box** in the top-left corner. No foreign logo, no "RP" prefix — **just your server name**, written by the script on every card.
@@ -144,4 +153,3 @@ Override per card if you want a different colour on a dark or light card.
 - 💬 Discord: https://discord.gg/MUw2uR5MZ6
 
 **Made by FeniX**
-# nevera_printers
