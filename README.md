@@ -1,155 +1,151 @@
-# 🖨️ Nevera Printers — v1.2.0
+<p align="center">
+  <img src="https://i.ibb.co/jP98Khyh/Nevera-Printers-Real-Documents-Real-Roleplay.png" alt="Nevera Printers - Real Documents, Real Roleplay" width="100%">
+</p>
 
-> **Real printers. Real documents. Real roleplay.**
-> Place printers in the world, load paper and toner, print business cards, A5/A4 documents — and now **55 official ID cards, licenses, badges and job passes** with the player's photo, a unique serial number and an expiry date.
+# nevera_printeri — In-game printers for FiveM
 
-**ESX · QBCore · Qbox** — auto-detected · **0.01 ms** resmon · **5 languages**
+Place real printers in the world, load them with paper and toner, and print business cards, A5 and A4 documents. Since 1.2.0 the printers also issue **official cards**: ID cards, licences, job passes and police badge wallets, bound to the real character, with an in-game studio photo and anti-forgery checks. Built for Hard-RP servers: every action is checked on the server.
 
----
+**Version 1.2.0** · ESX · QBCore · Qbox (auto-detect) · ox_inventory · ox_target
 
-## ⭐ Why Nevera Printers?
+📖 Docs: https://nevera-hard-rp.com/Nevera-Docs/#/docs/printeri/overview
+💬 Support: https://discord.gg/MUw2uR5MZ6
+🛒 Tebex: *(link)*
 
-| | |
-|---|---|
-| 🪪 **55 ready-made cards** | ID card, driver license, police badge, press card, insurance, 15 job access passes and many more |
-| 👔 **Job access passes** | LSPD, BCSO, SWAT, Traffic Police, Maritime Police, EMS, Court, Taxi, Mechanic… — link each pass to **any job** on your server |
-| 🏷️ **Your server name on every card** | Empty name box on every card. Set your name once in `config.lua` |
-| 🎨 **Choose the look of your server name** | Colour, font, size, bold, uppercase, glow / outline |
-| 📸 **Player photo on the card** | Real in-game headshot, not a link |
-| 🔢 **Unique serial number** | Every card gets a serial (e.g. `NR000123`) stored in the database |
-| ⏳ **Expiry dates** | ID card 365 days, weapon license 180 days, job cards no expiry. All set in config |
-| 🛡️ **Hard-RP security** | Server decides everything, nothing can be faked from the client |
-| 🔓 **Open config** | Prices, cards, jobs, positions, languages and images are all editable |
+> This repository holds the **public files only**: config, locales, install files, SQL migrations and the changelog.
+> The resource itself is sold on Tebex and protected with Cfx.re Asset Escrow.
 
 ---
 
-## 🪪 Card system (NEW in 1.2.0)
+## Features
 
-### 55 cards included — 420×236 PNG, English, no server branding
+### Printers
+- **Three printer sizes** (small, medium, large), each with its own paper capacity, speed and toner
+- **Place anywhere** with a ghost preview: scroll to rotate, ENTER to confirm, ESC / right mouse to cancel. Height arrows on the large printer
+- **Access per printer:** public, job only, or locked with a 4-digit code
+- **Code lockout:** 3 wrong codes in 5 minutes lock the player out of that printer for 5 minutes. Counted per Rockstar license, so a reconnect does not reset it
+- **Paper in packs** of 50 sheets. Pickup returns full packs only
+- **Black & white or colour** printing. Colour uses more toner. Toner must match the printer size
+- **Formats:** business card, A5, A4. Image by direct link (`i.ibb.co`, `fivemanage.com`)
+- **Supply stash** per printer: paper and the matching toner only. Owner and admin only
+- **Status and print history** with the character name
+- **Nevera Court** A4 court documents open in Court's own viewer
 
-| Category | Cards | Count |
-|---|---|---|
-| 👤 **Personal** | ID card, identification card, driver license, vehicle registration, weapon license, weapons carry license, pilot, fishing, hunting, taxi, cannabis grow, cannabis use | **12** |
-| 🏛️ **Official** | Police badge, EMS accreditation, judge, lawyer, prosecutor, supreme court, court access pass, president, press, bodyguard, VIP, donator, certificate | **13** |
-| 💼 **Business** | Business permit, craft permit, business card, printer card, blank card | **5** |
-| 🚗 **Insurance & vehicle** | Car insurance, car registration, health insurance, home insurance | **4** |
-| 🔐 **Access** | Police access pass, hospital access pass, prison access pass, security pass level 1–3 | **6** |
-| 👔 **Job access passes** | LSPD, BCSO, SWAT, Traffic Police, Judicial Police, Maritime Police, EMS, Court, Vehicle Inspection, Real Estate, Taxi, Mechanic, Driving Teacher, Vanilla Unicorn, Vineyard | **15** |
-| | **Total** | **55** |
+### Official cards (new in 1.2.0)
+- **56 card designs in 6 categories:** personal, official, business, insurance, access and job passes. One shared layout, so every field sits in the same place on every card
+- **Bound to the real character.** Name, surname, date of birth and citizen ID are read from the recipient. The issuer cannot type an identity
+- **Pick the recipient** from a nearby list (nearest preselected) or by server ID within 3 m
+- **In-game studio photo.** A one-second studio shot with backdrop, light and camera on the recipient. Stored in the database; the item only holds a reference
+- **Accessories for the photo:** glasses, hat, mask, earrings and chain can be `auto` (the citizen accepts, items come off for the shot and go back on), `refuse` or `allow`. Declining means no photo and no charge
+- **Photo links are off by default.** Each category can allow a URL photo in the config
+- **Who may issue:** the boss of the card's job plus up to 2 employees the boss appoints in game (*Manage issuers* on the printer). Issuers must be on duty
+- **First ID card desk:** an NPC at the police station issues the first ID card when no police issuer is on duty. A player who already has a valid ID card is refused
+- **Driver licence:** the driving school only marks the exam as passed. The police issue the licence card, and the class comes from the character's metadata
+- **Expiry and duplicates:** validity per card (for example ID card 365 days). Expired cards show a red stamp. Prices and validity are set per card in the config
+- **Server name** printed on every card, with font, colour and effect from the config
+- **Free image card** on the Card menu can be turned off or limited to chosen jobs
+- **Currency** symbol and position from the config (default `$`)
 
-✅ Add your own cards: drop a PNG into `html/img/cards/`, add one line to `config.lua`. Cards without an image are hidden automatically.
+### Police badge wallets (new in 1.2.0)
+- Leather badge wallet with an ID card on the left and a **metal badge** on the right
+- **6 units:** LSPD, BCSO, SAHP, SWAT, Port Police and Traffic Division
+- **Normal, Command Staff and Inspector / Detective** wallets (14 in total)
+- **39 badges.** The script picks the badge and the wallet from the recipient's **job and grade**. The client can never choose an image
+- Rank names in English from the config. Badge number typed by the issuer
+- Units without a job on your server stay off until you set the job name in the config
 
-### 👔 Job passes — works with YOUR jobs
-Every card has an `issuerJob` in `config.lua`. Put the job name from your framework and that job's boss can issue it. Don't have a "SWAT" or "Maritime Police" job? Point the pass to any job you have:
+### Anti-forgery
+- **Hidden printer trace** in every official document (which printer, who, when)
+- **Live hologram and ✓ VERIFIED** on genuine cards
+- **PRINT COPY watermark** on free-image business cards, so they cannot pass as official
+- **Police check:** officers on duty can check their own card or a nearby player's cards: VALID, EXPIRED, REVOKED, NOT OWNER or NOT IN REGISTRY (forgery). A forgery alerts the admins and shows the printer trace
 
-```lua
-access_maritime_police = { category = 'job', issuerJob = 'maritime', price = 0 },  -- your job name
-access_swat            = { category = 'job', issuerJob = 'swat',     price = 0 },
+### Abuse protection
+- **Hourly limits** per player, per printer and for cards. Over the limit is refused with no charge
+- **In-game admin alerts** with sound when a player hits a limit again and again
+- `/printer_abuse`, `/printer_goto`, `/printer_back` for staff
+- **Discord webhooks** for cards, prints and alerts. The URLs live in `server.cfg`, never in the config. Sent from a queue (1 per second) so prints never wait on HTTP
+
+### General
+- **Admin commands** with a required reason, written to an audit table
+- **5 languages:** English, Croatian, German, Spanish, French
+- **Performance:** 0.01 ms idle, printers spawn within 50 m and despawn past 60 m
+
+## Requirements
+
+`oxmysql` · `ox_lib` · `ox_inventory` · `ox_target` · ESX, QBCore or Qbox
+
+Optional for the studio photo: `screencapture` or `screenshot-basic`. Without either, the game's built-in headshot is used.
+
+## Install
+
+1. Put `nevera_printeri` in `resources`
+2. Paste the items from `install/ox_items.lua` into `ox_inventory/data/items.lua`
+3. Copy `install/img/*.png` to `ox_inventory/web/images/`
+4. `server.cfg`:
+
+```cfg
+ensure oxmysql
+ensure ox_lib
+ensure ox_inventory
+ensure ox_target
+ensure screencapture      # optional, for the studio photo
+ensure nevera_printeri
+
+add_ace group.admin nevera_printeri.admin allow
+
+# Discord webhooks (optional). Use set, not setr, so clients never see them.
+set nevera_printeri_webhook_cards  "https://discord.com/api/webhooks/..."
+set nevera_printeri_webhook_prints "https://discord.com/api/webhooks/..."
+set nevera_printeri_webhook_alerts "https://discord.com/api/webhooks/..."
 ```
 
-### 🏷️ Your server name — your style
-Every card has an **empty server-name box** in the top-left corner. No foreign logo, no "RP" prefix — **just your server name**, written by the script on every card.
+The SQL runs by itself on start (migrations 001–010). Full guide: [`install/README.md`](install/README.md)
 
-```lua
-Config.ServerName = {
-    text      = 'MY SERVER',   -- your server name
-    color     = '#FFFFFF',     -- any colour (hex)
-    font      = 'Montserrat',  -- font
-    size      = 0.045,         -- size (relative to card)
-    bold      = true,
-    uppercase = true,
-    effect    = 'glow',        -- 'none' | 'shadow' | 'outline' | 'glow'
-    effectColor = '#FF8C00',
-}
-```
-Override per card if you want a different colour on a dark or light card.
+Updating from 1.1.0: replace the resource, keep your `config.lua` and copy only the new blocks into it. Run `refresh` before `restart nevera_printeri`.
 
-### 🧾 What is printed on the card
-- **Photo** — the player's in-game headshot
-- **Fields** — name, surname and the card's own fields (category, rank, badge no., VIN, policy no., …)
-- **Issued / Valid until** — filled automatically
-- **Serial number** — unique, in the database
-- **Server name** — from config
+## Admin commands
 
-### 👮 Who can issue which card
-- **Job boss** issues the cards of his job (police → badges & licenses, DOJ → court passes, EMS → accreditations…)
-- **Boss can appoint 2 employees** as issuers, tied to Rockstar license + character
-- Players **only see the categories they are allowed to issue**
-- Every issued card is written to the **document register** with the issuer's name
+All need `nevera_printeri.admin`.
 
-### 🔁 Lost card? Duplicate desk
-- Re-issue **one or all documents** at the duplicate desk
-- The **old serial is invalidated** automatically
-- Price per duplicate in config (default €150)
-
-### 📸 Photo booth
-- Self-service, pay (default €20), get your photo taken
-- Photo valid **30 days** — needed for new documents
-
----
-
-## 🖨️ Printers
-
-- **3 sizes** — small (50 sheets), medium (200), large (500), each with its own speed and toner
-- **Ghost-preview placement** — scroll to rotate, ENTER to confirm, ESC to cancel, height on the large printer
-- **Access per printer** — 🌐 public · 💼 job only · 🔒 4-digit code
-- **Status & print history** with the character name
-- **Black & white or colour** — colour uses more toner
-- **Business card, A5, A4** with an image (`i.ibb.co`, `fivemanage.com`)
-- **Paper packs** of 50 sheets, **supply cabinet** per printer (owner & admin)
-- **Nevera Court** A4 documents open in Court's own viewer
-
----
-
-## 🛡️ Security (Hard-RP)
-
-- 🔐 **Server-authoritative** — the client only asks, the server decides
-- 🚫 **Lock code never leaves the server**
-- ⛔ **Code lockout** — 3 wrong codes in 5 min → locked 5 min per Rockstar license (reconnect does not reset it)
-- 📏 **Distance check** on every action
-- 🔂 **One action at a time** per printer — no double prints, no duplicated items
-- 💰 **Payment with automatic refund** if anything fails
-- ✍️ **Field whitelist** — only letters, numbers and safe characters on cards
-- 🔗 **Image links filtered** — no HTML, no scripts, direct images only
-- 🧾 **Audit log** — every card issue and every admin command is logged with a reason
-
----
-
-## 🔓 What is open / 🔒 what is protected
-
-| 🔓 Open — edit freely | 🔒 Protected (Cfx.re Asset Escrow) |
+| Command | What it does |
 |---|---|
-| `config.lua` — prices, cards, jobs, validity, server name | `server/` |
-| `locales/` — EN · HR · DE · ES · FR | `client/` |
-| `html/` — NUI, card images, CSS | `bridge/` |
-| `sql/` — migrations | |
-| `install/` — items, images, guide | |
-| `shared/enums.lua`, `shared/url.lua` | |
+| `/printer_lock [id] [code] [reason]` | Lock a printer with a code |
+| `/printer_unlock [id] [reason]` | Unlock without the code |
+| `/printer_job [id] [job] [reason]` | Restrict to one job |
+| `/printer_public [id] [reason]` | Make public |
+| `/printer_abuse` | List recent abuse alerts |
+| `/printer_goto [player id]` | Teleport to a player. Without an id: the player from the last alert |
+| `/printer_back` | Return to where you were before `/printer_goto` |
+| `/printer_cardpreview [templateId]` | Show a card with sample text to tune positions. Does not print or charge |
+| `/printer_studiotest` | Test the studio photo framing on yourself |
+
+## Config highlights (new in 1.2.0)
+
+| Key | What it does |
+|---|---|
+| `Config.CardTemplates` / `CardTemplateLayout` | Cards, fields, price, validity, issuer job, positions |
+| `Config.ServerName` | Server name on every card (text, font, colour, effect) |
+| `Config.PhotoStudio` | Studio photo size, camera, light, accessory rules, URL photos per category |
+| `Config.FirstIdDesk` | Police station NPC desk for the first ID card |
+| `Config.MaxIssuersPerJob` | How many employees a boss may appoint (2) |
+| `Config.FreeImage` | Free image card on/off and per job |
+| `Config.Verify` | Jobs that may check cards, on duty, distance |
+| `Config.Limits` | Prints and cards per hour |
+| `Config.AdminAlert` | In-game admin alerts and sound |
+| `Config.BadgeWallet` | Police units, ranks, badges and wallets |
+| `Config.Currency` | Money symbol and position |
+| `Config.Debug.AllowSelfTarget` | Issue a card to yourself. **Test servers only, keep `false` live** |
+
+## What is open in the escrowed resource
+
+**Open:** `config.lua`, `locales/`, `sql/`, `html/`, `install/`, `shared/enums.lua`, `shared/url.lua`
+**Encrypted:** `server/`, `client/`, `bridge/`
+
+## Changelog
+
+See [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
-## ⚡ Performance
-- **0.01 ms** idle and next to a printer
-- Printers spawn within 50 m, despawn past 60 m
-- Card images are local — no external hosting needed
-
-## 🔌 Compatibility
-| | |
-|---|---|
-| Framework | ESX · QBCore · Qbox (auto-detect) |
-| Inventory | ox_inventory |
-| Target | ox_target |
-| Database | oxmysql (SQL runs automatically) |
-| Optional | Nevera Court / Nevera Court Lite |
-
-## 🛠️ Install in 3 steps
-1. Put `nevera_printeri` in `resources` and `ensure` it after oxmysql, ox_lib, ox_inventory, ox_target
-2. Paste items from `install/ox_items.lua` and copy images to `ox_inventory/web/images/`
-3. Set `Config.ServerName` and start the server — SQL runs by itself
-
-## 📚 Docs & Support
-- 📖 Docs: https://nevera-hard-rp.com/Nevera-Docs/#/docs/printeri/overview
-- 🛠️ GitHub (public files): https://github.com/Nevera-Hard-Rp/nevera_printeri
-- 💬 Discord: https://discord.gg/MUw2uR5MZ6
-
-**Made by FeniX**
+Made by **Nevera** for Nevera Hard RP.
